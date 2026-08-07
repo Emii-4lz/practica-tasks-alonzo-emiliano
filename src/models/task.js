@@ -6,7 +6,7 @@ const Task = sequelize.define('Task', {
     type: DataTypes.STRING(100),
     allowNull: false,
     unique: true,
-    },
+  },
   description: {
     type: DataTypes.STRING(100),
     allowNull: false,
