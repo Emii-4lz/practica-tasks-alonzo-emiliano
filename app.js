@@ -4,7 +4,6 @@ import Task from './src/models/task.js';
 import User from './src/models/user.js';
 import taskRoutes from './src/routes/task.routes.js';
 import userRoutes from './src/routes/user.routes.js';
-import { use } from 'react';
 
 const app = express();
 const PORT = 3000;

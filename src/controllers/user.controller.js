@@ -1,4 +1,4 @@
-import User from '../models/user.js';
+import { Task, User } from '../models/relaciones.js';
 
 export const crearUsuario = async (req, res) => {
     try {
@@ -86,7 +86,12 @@ export const eliminarUsuario = async (req, res) => {
 
 export const obtenerUsuarios = async (req, res) => {
     try {
-        const usuarios = await User.findAll();
+        const usuarios = await User.findAll({
+            include: [{
+                model: Task,
+                attributes: ["id", "title", "description", "isComplete"]
+            }]
+        });
         return res.json(usuarios);
     } catch (error) {
         console.error(error);
@@ -97,7 +102,12 @@ export const obtenerUsuarios = async (req, res) => {
 export const obtenerUnUsuario = async (req, res) => {
     try {
         const { id } = req.params;
-        const usuario = await User.findByPk(id);
+        const usuario = await User.findByPk(id, {
+            include: [{
+                model: Task,
+                attributes: ["id", "title", "description", "isComplete"]
+            }]
+        });
         if (!usuario) {
             return res.status(404).json({ message: 'Usuario no encontrado.' });
         }
